@@ -64,6 +64,9 @@ impl PluginRuntime {
             return Err("Plugin data path must be absolute".into());
         }
         std::fs::create_dir_all(raw).map_err(|_| "无法创建插件数据目录")?;
+        // 统一空间首次启动时，把 legacy 数据（~/.otools/local/otools-releasehub）
+        // 整树复制过来；legacy 空间下或已迁移过则为 no-op。必须在 Core::new 前执行。
+        crate::space_migration::migrate("otools-releasehub", Path::new(raw));
         let root = std::fs::canonicalize(raw).map_err(|_| "无法读取插件数据目录")?;
         let mut runtime = self.runtime.lock().map_err(|_| "Runtime unavailable")?;
         if runtime.is_none() {

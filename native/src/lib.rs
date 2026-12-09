@@ -4,6 +4,7 @@ pub mod credential;
 mod events;
 mod github;
 mod runtime;
+mod space_migration;
 pub use runtime::PluginRuntime;
 use serde_json::{json, Value};
 use std::{
